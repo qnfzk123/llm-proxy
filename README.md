@@ -1,4 +1,7 @@
-<img width="1381" height="926" alt="image" src="https://github.com/user-attachments/assets/13d25a49-d7fc-499f-89a2-d7630cab8dbc" /># 🛡️ Enterprise LLM API Proxy (`llm-proxy`)
+<img width="1883" height="962" alt="image" src="https://github.com/user-attachments/assets/626e6265-111e-4a1a-b2e2-46ded704ec96" />
+
+ 
+ 🛡️ Enterprise LLM API Proxy (`llm-proxy`)
 
 기업 환경에서 여러 외부 LLM(Google Gemini, Groq) 호출을 단일 게이트웨이로 통합하고, **부서별 가상 API 키 발급 · 월간 토큰 쿼터 제어 · 프롬프트 응답 캐싱 · 실시간 관제 대시보드**를 제공하는 백엔드 플랫폼입니다.
 
