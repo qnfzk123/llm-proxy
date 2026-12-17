@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: llm-proxy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: llm_proxy
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Seoul
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d llm_proxy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: qnfzksla/llm-proxy:latest
+    container_name: llm-proxy-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/llm_proxy
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      JAVA_OPTS: ${JAVA_OPTS:--Xmx384m -Xms128m}
+      TZ: Asia/Seoul
+
+volumes:
+  pgdata:
